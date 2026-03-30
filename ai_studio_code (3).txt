@@ -1,0 +1,61 @@
+"use client";
+import { motion } from "framer-motion";
+import { ChevronDown, Briefcase, Calendar, MapPin } from "lucide-react";
+import { useState } from "react";
+
+const experiences = [
+  {
+    company: "IBM",
+    role: "Senior Infrastructure Specialist- Azure DevOps",
+    period: "Feb 2026 - Present",
+    location: "Bangalore Urban, India",
+    details: ["Happy to share that I’ve started a new role as a Senior Infrastructure Specialist at IBM.", "Passionate about cloud infrastructure, automation, and DevOps practices that power reliable and scalable systems."]
+  },
+  // ... other experiences from JSON
+];
+
+export const Experience = () => {
+  const [expanded, setExpanded] = useState<number | null>(0);
+
+  return (
+    <section id="experience" className="py-24 px-6 max-w-5xl mx-auto">
+      <h2 className="text-4xl font-bold mb-12 bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+        Experience Timeline
+      </h2>
+      <div className="space-y-6">
+        {experiences.map((exp, idx) => (
+          <motion.div 
+            key={idx}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden"
+          >
+            <button 
+              onClick={() => setExpanded(expanded === idx ? null : idx)}
+              className="w-full text-left p-6 flex justify-between items-center"
+            >
+              <div>
+                <h3 className="text-xl font-semibold text-white">{exp.role}</h3>
+                <div className="flex gap-4 text-sm text-gray-400 mt-2">
+                  <span className="flex items-center gap-1"><Briefcase size={14}/> {exp.company}</span>
+                  <span className="flex items-center gap-1"><Calendar size={14}/> {exp.period}</span>
+                </div>
+              </div>
+              <ChevronDown className={`transition-transform ${expanded === idx ? 'rotate-180' : ''}`} />
+            </button>
+            {expanded === idx && (
+              <motion.div 
+                initial={{ height: 0 }} animate={{ height: 'auto' }}
+                className="px-6 pb-6 text-gray-300 border-t border-white/5 pt-4"
+              >
+                <ul className="list-disc list-inside space-y-2">
+                  {exp.details.map((bullet, i) => <li key={i}>{bullet}</li>)}
+                </ul>
+              </motion.div>
+            )}
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+};

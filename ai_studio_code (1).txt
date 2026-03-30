@@ -1,0 +1,14 @@
+/root
+├── components/
+│   ├── AnimatedBackground.tsx  (Canvas-based Mesh/Particles)
+│   ├── Splash.tsx             (Intro animation)
+│   ├── Hero.tsx               (Main Hook)
+│   ├── Experience.tsx         (Accordion Timeline)
+│   ├── Skills.tsx             (Skill chips)
+│   └── SectionHeader.tsx      (Premium typography)
+├── app/
+│   ├── layout.tsx             (Providers + Background)
+│   └── page.tsx               (The scroll page)
+├── lib/
+│   └── data.json              (Extracted content)
+└── tailwind.config.js
